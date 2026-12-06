@@ -17,7 +17,7 @@ To use the VIKUS Viewer for a custom image collection, you need to prepare metad
 
 #### Remote Version
 You can use the latest version deployed on GitHub Pages (main branch) with your remote or local config / data using the `config`  parameter:
-`https://vikusviewer.github.io/vikus-viewer/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json`
+`https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json`
 
 #### [config.json](https://github.com/vikusviewer/vikus-viewer-data/blob/master/vangogh/config.json)
 
