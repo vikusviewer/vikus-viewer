@@ -9,17 +9,17 @@
 This repo contains the HTML, CSS and JS of the VIKUS Viewer software. To get started you will have to clone this repo and run a webserver. We recommend nginx for production, but any web server should work. VIKUS Viewer is a static web app that requires no server-side logic ensuring long-term availability. To minimize the loading time your web server should make use of GZIP compression on JS and CSV files. Also enable HTTP/2, since multiplexing significantly helps with loading image assets.
 
 ### IIIF
-VIKUS Viewer can be used with IIIF Collections through the [vikus-IIIF-generator](https://github.com/cpietsch/vikus-IIIF-generator).
+VIKUS Viewer can be used with IIIF Collections through the [vikus-IIIF-generator](https://github.com/vikusviewer/vikus-IIIF-generator).
 
 ### Metadata
 
-To use the VIKUS Viewer for a custom image collection, you need to prepare metadata files that describe the collection and objects, and configure the visualization. To get started, you first need to create a ```/data``` folder which will contain all metadata and image files. Have a look at the metadata generated for the [Van Gogh collection](https://github.com/cpietsch/vikus-viewer-data/tree/master/vangogh) (Van Gogh Museum) as a reference for the following descriptions.
+To use the VIKUS Viewer for a custom image collection, you need to prepare metadata files that describe the collection and objects, and configure the visualization. To get started, you first need to create a ```/data``` folder which will contain all metadata and image files. Have a look at the metadata generated for the [Van Gogh collection](https://github.com/vikusviewer/vikus-viewer-data/tree/master/vangogh) (Van Gogh Museum) as a reference for the following descriptions.
 
 #### Remote Version
 You can use the latest version deployed on GitHub Pages (main branch) with your remote or local config / data using the `config`  parameter:
-`https://cpietsch.github.io/vikus-viewer/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json`
+`https://vikusviewer.github.io/vikus-viewer/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json`
 
-#### [config.json](https://github.com/cpietsch/vikus-viewer-data/blob/master/vangogh/config.json)
+#### [config.json](https://github.com/vikusviewer/vikus-viewer-data/blob/master/vangogh/config.json)
 
 This is the configuration file that defines the project name, data URLs, columns, styles, and what is shown in the detail sidebar of your collection. The URLs don't have to be absolute, but it can be handy if your assets are not hosted on the same server.
 
@@ -44,7 +44,7 @@ Additional top-level options in config.json:
   - an array of keyword strings – display keywords in the given custom order
 
 
-#### [data.csv](https://github.com/cpietsch/vikus-viewer-data/blob/master/vangogh/data.csv)
+#### [data.csv](https://github.com/vikusviewer/vikus-viewer-data/blob/master/vangogh/data.csv)
 
 The data.csv holds all the metadata information for each object in the collection. The following fields are mandatory: `id`, `keywords`, `year`.
 - `id` is linked to the name of the corresponding image. (id: 123 -> 123.jpg)
@@ -54,7 +54,7 @@ The data.csv holds all the metadata information for each object in the collectio
 - `_fields` these are custom metadata fields (note the prefixed underscore)
 
 
-#### [timeline.csv](https://github.com/cpietsch/vikus-viewer-data/blob/master/vangogh/timeline.csv)
+#### [timeline.csv](https://github.com/vikusviewer/vikus-viewer-data/blob/master/vangogh/timeline.csv)
 
 The timeline.csv holds the information for the timeline displayed underneath the years.
 - `year` can be a number or a string, is linked to the `year` field in data.csv
@@ -63,14 +63,14 @@ The timeline.csv holds the information for the timeline displayed underneath the
 - `extra` additional text when zoomed to the maximum
 
 
-#### [info.md](https://github.com/cpietsch/vikus-viewer-data/blob/master/vangogh/info.md)
+#### [info.md](https://github.com/vikusviewer/vikus-viewer-data/blob/master/vangogh/info.md)
 
 This is the information displayed on the left side when opening the visualization. You can put in any kind of [Markdown](https://marked.js.org/).
 
 
 ### Images
 
-Apart from the metadata, you need to preprocess the image files, i.e., to generate sprites and textures for the different zoom levels. Please see the  [vikus-viewer-script](https://github.com/cpietsch/vikus-viewer-script) for the details. After running the script you can place the resulting folders into ```/data``` or any other location. Make sure that the texture URLs in the config.json point to these folders.
+Apart from the metadata, you need to preprocess the image files, i.e., to generate sprites and textures for the different zoom levels. Please see the  [vikus-viewer-script](https://github.com/vikusviewer/vikus-viewer-script) for the details. After running the script you can place the resulting folders into ```/data``` or any other location. Make sure that the texture URLs in the config.json point to these folders.
 
 Texture paths are configured under `loader.textures` in config.json. Each level (`medium`, `detail`, and optionally `big`) usually points to a folder via `url`, with files named `{id}.jpg`. For multipage items (`imagenum` > 1), the default `big` folder layout uses `{id}.jpg` for the first page and `{id}_{page}.jpg` for later pages (e.g. `123_1.jpg`).
 
@@ -98,7 +98,7 @@ If a page index has no URL, the first URL in the cell is used. `imagenum` remain
 
 ### Similarity (t-SNE/UMAP)
 
-As an alternative to the temporal view, you can create a t-SNE/UMAP layout based on image similarity. The script in [vikus-viewer-script](https://github.com/cpietsch/vikus-viewer-script) creates a tsne.csv which can be put next to the data.csv in the `/data` folder. Image similarity is calculated via the [imagenet activation logit](https://beta.observablehq.com/@cpietsch/imagenet-activation-logit) and then run through t-SNE. An additional spacing step ensures no overlaying images in the distribution.
+As an alternative to the temporal view, you can create a t-SNE/UMAP layout based on image similarity. The script in [vikus-viewer-script](https://github.com/vikusviewer/vikus-viewer-script) creates a tsne.csv which can be put next to the data.csv in the `/data` folder. Image similarity is calculated via the [imagenet activation logit](https://beta.observablehq.com/@cpietsch/imagenet-activation-logit) and then run through t-SNE. An additional spacing step ensures no overlaying images in the distribution.
 You can also create the layout through a Jupyter Notebook in python using CLIP.
 
 ### Layouts
