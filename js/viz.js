@@ -45,6 +45,21 @@ if (Modernizr.webgl && !utils.isMobile()) {
 }
 
 
+// Shown when no config.json could be loaded, for example when the hosted
+// viewer is opened without a ?config= parameter.
+function showMissingConfig() {
+  var message = document.createElement("div");
+  message.className = "missing-config";
+  message.style.cssText =
+    "position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;" +
+    "padding:2em;background:#131416;color:#fff;font-family:sans-serif;font-size:18px;line-height:1.5;text-align:center;";
+  message.innerHTML =
+    '<p style="max-width:32em;margin:0">No collection to show. VIKUS Viewer needs a <code>config.json</code>, ' +
+    "either in its <code>data</code> folder or as an address in the <code>?config=</code> parameter.<br><br>" +
+    '<a style="color:#f6f1d6" href="https://vikusviewer.org">vikusviewer.org</a></p>';
+  document.body.appendChild(message);
+}
+
 function init() {
   canvas = Canvas();
   search = Search();
@@ -57,6 +72,10 @@ function init() {
   console.log(baseUrl);
 
   d3.json(baseUrl.config || "data/config.json", function (config) {
+    if (!config) {
+      showMissingConfig();
+      return;
+    }
     config.baseUrl = baseUrl;
     utils.initConfig(config);
 

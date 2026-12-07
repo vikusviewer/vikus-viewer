@@ -1,8 +1,8 @@
-![VIKUS Viewer](https://vikusviewer.fh-potsdam.de/assets/teaser.png)
+![VIKUS Viewer](https://vikusviewer.org/assets/teaser.jpg)
 
 # VIKUS Viewer
 
-[VIKUS Viewer](https://vikusviewer.fh-potsdam.de/) is a web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.
+[VIKUS Viewer](https://vikusviewer.org) is a web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.
 
 ## Documentation
 
@@ -215,7 +215,7 @@ The T-SNE view has been implemented for the [Sphaera project](https://sphaera.mp
 
 ## License
 
-You may use VIKUS Viewer under the terms of the MIT License. See http://en.wikipedia.org/wiki/MIT_License for more information.
+You may use VIKUS Viewer under the terms of the MIT License. See [LICENSE.md](LICENSE.md).
 Copyright (c) 2017 Christopher Pietsch and VIKUS Viewer contributors
 
 ## Gallery
